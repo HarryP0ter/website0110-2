@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>0110</title>
+<meta name="claude:search" content="Personal website called 0110 by ajgoune, styled with blocky pixel digits on black. It has a home page, an Ask AI chat page, a projects page with example cards, and a plus page. Resembles a retro terminal or pixel-art portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#fff;--dim:#8a8a8a;--line:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root{--bg:#fff;--fg:#000;--dim:#666;--line:#000;color-scheme:light}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Silkscreen","Courier New",monospace;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.logo svg{height:18px;display:block}
+nav{display:flex;gap:0}
+nav a{color:var(--fg);text-decoration:none;padding:6px 14px;border-left:2px solid var(--line);font-size:14px;text-transform:lowercase}
+nav a:last-child{border-right:2px solid var(--line)}
+nav a.on,nav a:hover{background:var(--fg);color:var(--bg)}
+main{flex:1;width:100%;max-width:960px;margin:0 auto;padding:32px 24px}
+section{display:none}
+section.on{display:block}
+#home.on{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:28px}
+#hero svg{width:min(80vw,560px);height:auto;display:block;fill:var(--fg)}
+.by{font-size:16px;color:var(--dim)}
+h1{font-size:clamp(22px,5vw,36px);margin:0 0 24px;letter-spacing:2px}
+.dim{color:var(--dim)}
+#log{border:2px solid var(--line);min-height:240px;max-height:50vh;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.5}
+.m{white-space:pre-wrap;max-width:85%;padding:8px 12px;border:2px solid var(--line)}
+.m.u{align-self:flex-end;background:var(--fg);color:var(--bg)}
+.row{display:flex;gap:8px;margin-top:12px}
+input{flex:1;min-width:0;background:var(--bg);color:var(--fg);border:2px solid var(--line);padding:12px;font:inherit;font-size:14px;border-radius:0}
+input:focus{outline:2px dashed var(--fg);outline-offset:2px}
+button{background:var(--fg);color:var(--bg);border:2px solid var(--line);padding:0 18px;font:inherit;font-size:14px;cursor:pointer;border-radius:0}
+button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:20px}
+.card{border:2px solid var(--line);padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.card b{font-size:16px}
+.card span{font-size:12px;color:var(--dim)}
+footer{padding:16px 24px;border-top:2px solid var(--line);font-size:12px;color:var(--dim);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home" id="logo" aria-label="0110 home"></a>
+  <nav>
+    <a href="#home" data-p="home">home</a>
+    <a href="#ask" data-p="ask">ask ai</a>
+    <a href="#projects" data-p="projects">projects</a>
+    <a href="#plus" data-p="plus">plus</a>
+  </nav>
+</header>
+<main>
+  <section id="home">
+    <div id="hero" role="img" aria-label="0110"></div>
+    <div class="by">by : ajgoune</div>
+  </section>
+
+  <section id="ask">
+    <h1>ROBOTIC AI</h1>
+    <p class="dim">hey, what did you want?</p>
+    <div id="log" aria-live="polite"></div>
+    <div class="row">
+      <input id="q" type="text" placeholder="ask them?" autocomplete="off">
+      <button id="send">send</button>
+    </div>
+    <p class="dim" id="note"></p>
+  </section>
+
+  <section id="projects">
+    <h1>PROJECTS</h1>
+    <p class="dim">exampl. exampl. exampl. ...</p>
+    <div class="grid">
+      <div class="card"><b>example 01</b><span>describe your project here</span></div>
+      <div class="card"><b>example 02</b><span>describe your project here</span></div>
+      <div class="card"><b>example 03</b><span>describe your project here</span></div>
+    </div>
+  </section>
+
+  <section id="plus">
+    <h1>PLUS</h1>
+    <p class="dim">more coming soon.</p>
+  </section>
+</main>
+<footer>0110 · by ajgoune</footer>
+
+<script>
+function digits(str,o){
+  var w=44,h=78,t=8,gap=26,r=[];
+  for(var i=0;i<str.length;i++){
+    var x=i*(w+gap);
+    if(str[i]==="0"){
+      r.push([x,0,w,t],[x,h-t,w,t],[x,0,t,h],[x+w-t,0,t,h]);
+    }else{
+      var vx=x+w/2;
+      r.push([vx,0,t,h],[x+6,0,vx+t-x-6,t],[x+6,0,t,t+8]);
+    }
+  }
+  var W=str.length*w+(str.length-1)*gap;
+  return '<svg viewBox="0 0 '+W+' '+h+'" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">'+
+    r.map(function(a){return '<rect x="'+a[0]+'" y="'+a[1]+'" width="'+a[2]+'" height="'+a[3]+'"/>';}).join("")+'</svg>';
+}
+document.getElementById("hero").innerHTML=digits("0110");
+var lg=document.getElementById("logo");lg.innerHTML=digits("0110");lg.querySelector("svg").style.fill="var(--fg)";
+
+var pages=["home","ask","projects","plus"];
+function route(){
+  var h=(location.hash||"#home").slice(1);if(pages.indexOf(h)<0)h="home";
+  pages.forEach(function(p){
+    document.getElementById(p).classList.toggle("on",p===h);
+    document.querySelector('nav a[data-p="'+p+'"]').classList.toggle("on",p===h);
+  });
+}
+window.addEventListener("hashchange",route);route();
+
+var log=document.getElementById("log"),q=document.getElementById("q"),send=document.getElementById("send"),note=document.getElementById("note");
+var hist=[],sample=null,busy=false;
+var SYS="You are ROBOTIC AI, a friendly, concise assistant on a small personal website called 0110 made by ajgoune. Answer helpfully in a few short sentences, plain text only.\n\n";
+function add(cls,txt){var d=document.createElement("div");d.className="m "+cls;d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+(async function(){
+  try{sample=await claude.use("sample");}catch(e){sample=null;}
+  if(!sample)note.textContent="the AI is not available in this view.";
+})();
+async function go(){
+  var text=q.value.trim();
+  if(!text||busy)return;
+  if(!sample){note.textContent="the AI is not available in this view.";return;}
+  busy=true;send.disabled=true;q.value="";
+  add("u",text);hist.push({role:"user",content:text});
+  var out=add("a","...");
+  try{
+    var msgs=hist.map(function(m,i){return i===0?{role:m.role,content:SYS+m.content}:m;});
+    var res=await sample(msgs,{cache:false,onText:function(e){out.textContent=e.text;log.scrollTop=log.scrollHeight;}});
+    out.textContent=res.text;hist.push({role:"assistant",content:res.text});
+  }catch(e){
+    out.textContent=(e&&e.code==="not_granted")?"AI access was declined.":"something went wrong, try again.";
+    hist.pop();
+  }
+  busy=false;send.disabled=false;q.focus();
+}
+send.addEventListener("click",go);
+q.addEventListener("keydown",function(e){if(e.key==="Enter")go();});
+</script>
+</body>
+</html>
